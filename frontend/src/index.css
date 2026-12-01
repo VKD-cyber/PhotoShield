@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   PhotoShield — Darkroom Design System
+   Direction: Darkroom Print Processing
+   Ground: matte black. Light source: safe-light amber. Text: developer cream.
+   --------------------------------------------------------------------------- */
+
+@theme {
+  --color-darkroom: #ffffff;
+  --color-darkroom-tray: #f5f5f5;
+  --color-darkroom-edge: #e5e5e5;
+  --color-darkroom-shelf: #d4d4d4;
+
+  --color-amber: #e06d10;
+  --color-amber-light: #f28c28;
+  --color-amber-dim: #c05a08;
+  --color-amber-wash: rgba(224, 109, 16, 0.06);
+
+  --color-cream: #111111;
+  --color-cream-dim: #555555;
+  --color-cream-faint: #888888;
+
+  --color-fixer: #1a9a52;
+  --color-fixer-dim: rgba(26, 154, 82, 0.1);
+
+  --color-spill: #d03a2b;
+  --color-spill-dim: rgba(208, 58, 43, 0.08);
+
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", monospace;
+}
+
+/* --- Base --- */
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-darkroom);
+  color: var(--color-cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+::selection {
+  background: rgba(224, 109, 16, 0.2);
+  color: var(--color-cream);
+}
+
+/* Keep text cursor on inputs */
+input, textarea, [contenteditable] {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* --- Surfaces --- */
+
+.surface-tray {
+  background: var(--color-darkroom-tray);
+  border: 1px solid var(--color-darkroom-edge);
+}
+
+.surface-shelf {
+  background: var(--color-darkroom-edge);
+  border: 1px solid var(--color-darkroom-shelf);
+}
+
+/* --- Buttons --- */
+
+.btn-amber {
+  background: var(--color-amber);
+  color: var(--color-darkroom);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-amber:hover:not(:disabled) {
+  background: var(--color-amber-light);
+}
+
+.btn-amber:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-amber:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--color-darkroom-edge);
+  border: 1px solid var(--color-darkroom-shelf);
+  color: var(--color-cream-dim);
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-darkroom-shelf);
+  color: var(--color-cream);
+  border-color: #333;
+}
+
+/* --- Range Slider --- */
+
+input[type="range"].darkroom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--color-darkroom-shelf);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].darkroom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  cursor: pointer;
+  border: 3px solid var(--color-darkroom);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].darkroom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].darkroom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  cursor: pointer;
+  border: 3px solid var(--color-darkroom);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Scrollbar --- */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-darkroom-tray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-darkroom-shelf);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-amber);
+}
+
+/* --- Focus ring --- */
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* --- Animations --- */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes develop {
+  0%   { opacity: 0; filter: contrast(0.3) brightness(0.4); }
+  40%  { opacity: 0.6; filter: contrast(0.7) brightness(0.7); }
+  100% { opacity: 1; filter: contrast(1) brightness(1); }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-develop {
+  animation: develop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-amber {
+  animation: pulse-amber 2s ease-in-out infinite;
+}
+
+/* --- Image display surface --- */
+
+.image-matte {
+  background: var(--color-darkroom);
+  border: 1px solid var(--color-darkroom-edge);
+  transition: border-color 0.3s ease;
+}
+
+.image-matte:hover {
+  border-color: rgba(212, 132, 28, 0.25);
+}
