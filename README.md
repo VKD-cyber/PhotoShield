@@ -1,3 +1,13 @@
+---
+title: PhotoShield API
+emoji: 🛡️
+colorFrom: yellow
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🛡️ PhotoShield
 
 > Lightweight, high-performance adversarial image cloaking utility defending user photos against unauthorized AI manipulation and diffusion-based synthesis.
