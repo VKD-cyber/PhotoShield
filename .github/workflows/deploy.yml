@@ -42,7 +42,7 @@ jobs:
           # You can set this as a GitHub Actions secret instead:
           #   VITE_API_URL: ${{ secrets.VITE_API_URL }}
           # ======================================================
-          VITE_API_URL: ""
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
         run: npm run build
 
       - name: Upload artifact
